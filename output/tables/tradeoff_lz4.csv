@@ -1,0 +1,5 @@
+Perbandingan,Mean A,Mean B,t,p-value,Cohen d
+Waktu: LZ4 vs Zstd,65.416667,245.73,-62.998556,0.0,-11.50191
+Waktu: LZ4 vs Gzip,65.416667,1422.73,-134.641058,0.0,-24.581982
+Rasio: Zstd vs Gzip,4.308667,4.126667,29.164821,0.0,5.324743
+Rasio: Zstd vs LZ4,4.308667,2.638667,302.019705,0.0,55.141002

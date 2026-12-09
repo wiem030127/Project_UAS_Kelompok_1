@@ -1,0 +1,2 @@
+Metode,Statistik uji,p-value,Keputusan,Mean selisih (ms),CI95 bawah,CI95 atas,Cohen d,Hemat (%),Speedup (x)
+"Paired t-test (satu arah, alternative='less')","t = -120.0861, df = 29",0.0,TOLAK H0,-1177.0,-1197.045906,-1156.954094,-21.924628,82.728276,5.78981

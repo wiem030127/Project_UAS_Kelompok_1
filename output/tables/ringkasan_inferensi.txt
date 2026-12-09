@@ -1,0 +1,29 @@
+=== 1. UJI NORMALITAS (Shapiro-Wilk, alpha = 0,05) ===
+Gzip_ms                  W = 0.9758  p = 0.7064  -> normal
+Zstandard_ms             W = 0.9810  p = 0.8512  -> normal
+LZ4_ms                   W = 0.9532  p = 0.2060  -> normal
+Selisih (Zstd - Gzip)    W = 0.9664  p = 0.4447  -> normal
+
+=== 2. UJI HOMOGENITAS VARIANS (Levene) ===
+Levene Gzip vs Zstd: stat = 30.2791  p = 8.858e-07  -> varians TIDAK homogen
+(Untuk sampel berpasangan, Levene hanya informasi tambahan.)
+
+=== 3. PENGUJIAN HIPOTESIS (H1: Zstd lebih cepat dari Gzip, satu arah) ===
+Metode : Paired t-test (satu arah, alternative='less')
+Statistik uji : t = -120.0861, df = 29
+Nilai kritis (alpha = 0.05, satu arah) : -1.6991
+p-value : 5.665e-41
+Keputusan (alpha = 0.05) : TOLAK H0
+
+=== 4. CONFIDENCE INTERVAL & EFFECT SIZE ===
+Rata-rata selisih (Zstd - Gzip) : -1177.00 ms
+95% CI selisih : [-1197.05, -1156.95] ms
+Cohen's d (paired) : -21.92  (sangat besar)
+Penghematan waktu : 82.73%
+Speedup : 5.79x lebih cepat
+
+=== 5. TRADE-OFF vs LZ4 (uji tambahan, dua arah) ===
+Waktu: LZ4 vs Zstd     mean A =   65.417  mean B =  245.730  t =    -63.00  p = 1.4e-32  d = -11.50
+Waktu: LZ4 vs Gzip     mean A =   65.417  mean B = 1422.730  t =   -134.64  p = 4.13e-42  d = -24.58
+Rasio: Zstd vs Gzip    mean A =    4.309  mean B =    4.127  t =     29.16  p = 4.86e-23  d = 5.32
+Rasio: Zstd vs LZ4     mean A =    4.309  mean B =    2.639  t =    302.02  p = 2.81e-52  d = 55.14

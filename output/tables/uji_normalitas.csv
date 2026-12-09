@@ -1,0 +1,5 @@
+Data,W,p-value,Normal?
+Gzip_ms,0.9758,0.7064,Ya
+Zstandard_ms,0.981,0.8512,Ya
+LZ4_ms,0.9532,0.206,Ya
+Selisih (Zstd - Gzip),0.9664,0.4447,Ya
